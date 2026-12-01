@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Sign in | demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17241d;
+      --muted: #68746d;
+      --green: #245c43;
+      --green-dark: #194733;
+      --lime: #d3ef83;
+      --paper: #f6f7f2;
+      --line: #dfe5dc;
+      --coral: #e27d61;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button, input { font: inherit; }
+    a { color: inherit; }
+
+    .page {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+      min-height: 100vh;
+      padding: 18px;
+      gap: 18px;
+    }
+
+    .visual {
+      position: relative;
+      display: flex;
+      min-height: calc(100vh - 36px);
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 34px 38px;
+      border-radius: 8px;
+      color: #fff;
+      background: #355a45 url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85") center 54% / cover no-repeat;
+      isolation: isolate;
+      animation: reveal 650ms ease-out both;
+    }
+
+    .visual::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(180deg, rgb(15 35 25 / 38%) 0%, transparent 36%, rgb(15 35 25 / 68%) 100%);
+      content: "";
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      color: inherit;
+      font-family: "Manrope", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--lime);
+      color: var(--green-dark);
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .visual-copy { max-width: 520px; padding-bottom: 12px; }
+    .visual-copy p { margin: 0 0 14px; color: var(--lime); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+    .visual-copy h1 { max-width: 500px; margin: 0; font-family: "Manrope", sans-serif; font-size: clamp(38px, 4.5vw, 66px); font-weight: 600; line-height: 1.05; }
+    .visual-copy .subline { max-width: 390px; margin-top: 20px; color: rgb(255 255 255 / 84%); font-size: 15px; line-height: 1.7; letter-spacing: 0; text-transform: none; font-weight: 400; }
+
+    .login-side {
+      display: grid;
+      min-height: calc(100vh - 36px);
+      grid-template-rows: auto 1fr auto;
+      padding: 22px clamp(28px, 7vw, 94px) 18px;
+      animation: reveal 650ms 100ms ease-out both;
+    }
+
+    .login-side .brand { color: var(--ink); }
+    .top-note { justify-self: end; align-self: start; color: var(--muted); font-size: 13px; }
+    .top-note a { color: var(--green); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    .form-wrap { width: 100%; max-width: 410px; align-self: center; justify-self: center; padding: 42px 0; }
+    .eyebrow { margin: 0 0 12px; color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: 36px; font-weight: 700; letter-spacing: 0; line-height: 1.15; }
+    .intro { margin: 12px 0 30px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+    .field { margin-bottom: 19px; }
+    .field label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+    .field input {
+      width: 100%;
+      height: 50px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .field input::placeholder { color: #9aa39d; }
+    .field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgb(36 92 67 / 12%); }
+
+    .password-control { position: relative; }
+    .password-control input { padding-right: 68px; }
+    .show-password {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      padding: 6px 2px;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .form-options { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 24px; font-size: 12px; }
+    .remember { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; }
+    .remember input { width: 15px; height: 15px; margin: 0; accent-color: var(--green); }
+    .form-options a, .footer a { color: var(--green); font-weight: 700; text-decoration: none; }
+    .form-options a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .submit-button {
+      display: flex;
+      width: 100%;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 5px;
+      background: var(--green);
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+    .submit-button:hover { transform: translateY(-1px); background: var(--green-dark); }
+    .submit-button:focus-visible, .show-password:focus-visible, a:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+    .submit-button span { font-size: 18px; font-weight: 400; line-height: 1; }
+
+    .status { min-height: 22px; margin: 12px 0 0; color: var(--green); font-size: 12px; line-height: 1.5; }
+    .footer { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; }
+    .footer a { font-weight: 600; }
+
+    @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      .page { grid-template-columns: minmax(0, 0.88fr) minmax(380px, 1.12fr); }
+      .visual { padding: 28px; }
+      .login-side { padding-inline: 32px; }
+    }
+
+    @media (min-width: 681px) and (max-width: 760px) {
+      .page { grid-template-columns: minmax(0, 1fr); }
+      .visual { min-height: 320px; }
+      .visual-copy h1 { max-width: 520px; font-size: 42px; }
+      .login-side { min-height: 620px; padding-inline: clamp(32px, 12vw, 100px); }
+    }
+
+    @media (max-width: 680px) {
+      .page { display: block; padding: 0; }
+      .visual { min-height: 245px; padding: 24px; border-radius: 0; }
+      .visual-copy { padding: 34px 0 0; }
+      .visual-copy p { margin-bottom: 8px; }
+      .visual-copy h1 { max-width: 360px; font-size: 36px; }
+      .visual-copy .subline { display: none; }
+      .login-side { min-height: calc(100vh - 245px); padding: 20px 24px 16px; }
+      .form-wrap { max-width: 440px; padding: 44px 0; }
+      h2 { font-size: 32px; }
+      .top-note { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="visual" aria-label="Welcome to demo">
+      <a class="brand" href="#" aria-label="demo home">
+        <span class="brand-mark" aria-hidden="true">d.</span>
+        <span>demo</span>
+      </a>
+      <div class="visual-copy">
+        <p>A little more room to think</p>
+        <h1>Good work starts with a clear head.</h1>
+        <p class="subline">A calmer place to bring your ideas together and move them forward.</p>
+      </div>
+    </section>
+
+    <section class="login-side" aria-labelledby="login-title">
+      <a class="brand" href="#" aria-label="demo home">
+        <span class="brand-mark" aria-hidden="true">d.</span>
+        <span>demo</span>
+      </a>
+      <p class="top-note">New to demo? <a href="#create-account">Create account</a></p>
+
+      <div class="form-wrap">
+        <p class="eyebrow">Welcome back</p>
+        <h2 id="login-title">Sign in to demo</h2>
+        <p class="intro">Enter your details below to access your workspace.</p>
+
+        <form id="login-form">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-control">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8">
+              <button class="show-password" type="button" aria-controls="password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <div class="form-options">
+            <label class="remember"><input type="checkbox" name="remember"> <span>Remember me</span></label>
+            <a href="#reset-password">Forgot password?</a>
+          </div>
+          <button class="submit-button" type="submit">Sign in <span aria-hidden="true">&#8594;</span></button>
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <footer class="footer">
+        <span>&copy; 2026 demo</span>
+        <span><a href="#privacy">Privacy</a> &nbsp; <a href="#terms">Terms</a></span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const passwordInput = document.querySelector("#password");
+    const showPasswordButton = document.querySelector(".show-password");
+    const loginForm = document.querySelector("#login-form");
+    const formStatus = document.querySelector("#form-status");
+
+    showPasswordButton.addEventListener("click", () => {
+      const shouldShow = passwordInput.type === "password";
+      passwordInput.type = shouldShow ? "text" : "password";
+      showPasswordButton.textContent = shouldShow ? "Hide" : "Show";
+      showPasswordButton.setAttribute("aria-pressed", String(shouldShow));
+    });
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!loginForm.reportValidity()) return;
+      formStatus.textContent = "Demo mode: your details were not sent to a server.";
+    });
+  </script>
+</body>
+</html>
